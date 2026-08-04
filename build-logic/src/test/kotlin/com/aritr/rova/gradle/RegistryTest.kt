@@ -15,8 +15,8 @@ class RegistryTest {
     }
 
     /**
-     * The registry must hold EXACTLY the 48 gate ids — no missing/extra/typo.
-     * Update EXPECTED_IDS as each batch lands; final value is all 48.
+     * The registry must hold EXACTLY the 49 gate ids — no missing/extra/typo.
+     * Update EXPECTED_IDS as each batch lands; final value is all 49.
      */
     @Test
     fun registryHoldsExactlyTheExpectedIds() {
@@ -24,7 +24,7 @@ class RegistryTest {
     }
 
     companion object {
-        // All 48 gate ids — final registry.
+        // All 49 gate ids — final registry.
         val EXPECTED_IDS = sortedSetOf(
             "checkA11yAnimationGated",
             "checkA11yClickableHasRole",
@@ -68,6 +68,7 @@ class RegistryTest {
             "checkSingleColorSchemeSource",
             "checkStatusColorLocked",
             "checkStopNoGetService",
+            "checkTokenRegistryIntegrity",
             "checkUserCopyVocabulary",
             "checkUserStoppedBeforeMerge",
             "checkVaultExporterNoPublicPublish",

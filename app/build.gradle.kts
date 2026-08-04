@@ -1157,9 +1157,28 @@ val checkRecordChromeLockSingleSite = tasks.register<com.aritr.rova.gradle.Sourc
     sentinel.set(layout.buildDirectory.file("reports/rova-checks/checkRecordChromeLockSingleSite.ok"))
 }
 
+// ADR-0039 §8.2 (registry structural integrity): the canonical token registry is
+// the sole source for every property named in §2.2.1, so its structure — one
+// lifecycle record per entry, one-hop aliases, literal-only canonical values — is
+// the precondition for every later token migration. Scope is the single registry
+// file; the gate asserts presence and structure, never sufficiency (§8.3.1), and
+// deliberately does not assert consumption in either direction. The two
+// consumer-dependent clauses (§4.2.8, §4.5.2) need consuming source and are
+// recorded as not yet enforced (§8.1.3) — see the rule KDoc.
+val checkTokenRegistryIntegrity = tasks.register<com.aritr.rova.gradle.SourceCheckTask>("checkTokenRegistryIntegrity") {
+    group = "verification"
+    description = "Assert the canonical token registry's structural integrity — lifecycle records, one-hop aliases, literal-only canonical values (ADR-0039 §8.2)."
+    sources.from(
+        layout.projectDirectory.file("src/main/java/com/aritr/rova/design/RovaTokenRegistry.kt")
+    )
+    checkId.set("checkTokenRegistryIntegrity")
+    reportBaseDir.set(rootProject.layout.projectDirectory)
+    sentinel.set(layout.buildDirectory.file("reports/rova-checks/checkTokenRegistryIntegrity.ok"))
+}
+
 // preBuild gate wiring — pluginManager.withPlugin (not afterEvaluate) so it fires
 // once AGP has registered preBuild, without the fragile afterEvaluate ordering
-// (config-cache-safe; the 46 gates are typed SourceCheckTasks in build-logic).
+// (config-cache-safe; the 49 gates are typed SourceCheckTasks in build-logic).
 pluginManager.withPlugin("com.android.application") {
     tasks.matching { it.name == "preBuild" }.configureEach {
         dependsOn(checkSchedulerNoGetService)
@@ -1205,6 +1224,7 @@ pluginManager.withPlugin("com.android.application") {
         dependsOn(checkFrontBackCapabilityGated)
         dependsOn(checkAeFpsRangeCapabilityGated)
         dependsOn(checkDecimationEncoderOnly)
+        dependsOn(checkTokenRegistryIntegrity)
         dependsOn(checkUserCopyVocabulary)
         dependsOn(checkRecordChromeLockSingleSite)
         dependsOn(checkSemanticIconNoRawAlpha)

@@ -11,7 +11,7 @@ import org.gradle.api.Project
  *
  * It deliberately does NO gate wiring: every gate is registered inline in
  * app/build.gradle.kts and wired into preBuild there (owner decision Q2). If a
- * future change wants to collapse the 46 registrations into this plugin, that is
+ * future change wants to collapse the 49 registrations into this plugin, that is
  * a separate decision — keep apply() empty until then.
  */
 class RovaChecksPlugin : Plugin<Project> {
