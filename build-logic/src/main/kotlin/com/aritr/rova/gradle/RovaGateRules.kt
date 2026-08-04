@@ -1,10 +1,12 @@
 package com.aritr.rova.gradle
 
 /**
- * The single home for all 48 gate rules, each LIFTED VERBATIM from the former
- * app/build.gradle.kts doLast bodies. A rule returns the exact message the old
- * gate threw, or null to pass. Split into family files (RovaGateRules_*.kt) as
- * it grows; this object only assembles the immutable registry.
+ * The single home for all 49 gate rules. The first 48 were LIFTED VERBATIM from
+ * the former app/build.gradle.kts doLast bodies and return the exact message the
+ * old gate threw; checkTokenRegistryIntegrity is originated here (ADR-0039 §8.2)
+ * and has no inline predecessor. A rule returns its message, or null to pass.
+ * Split into family files (RovaGateRules_*.kt) as it grows; this object only
+ * assembles the immutable registry.
  */
 object RovaGateRules {
 
@@ -58,6 +60,7 @@ object RovaGateRules {
         put("checkRovaGlyphHome", ::ruleRovaGlyphHome)
         put("checkSingleColorSchemeSource", ::ruleSingleColorSchemeSource)
         put("checkDecimationEncoderOnly", ::ruleDecimationEncoderOnly)
+        put("checkTokenRegistryIntegrity", ::ruleTokenRegistryIntegrity)
     }
 
     fun run(id: String, files: List<SourceFile>): String? {
